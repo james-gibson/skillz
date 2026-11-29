@@ -43,6 +43,10 @@ JUNK_PARTS = {".git", "__pycache__", ".pytest_cache", ".DS_Store"}
 JUNK_SUFFIXES = {".pyc", ".pyo"}
 MAX_ADOPT_BYTES = 100 * 1024 * 1024
 MAX_FETCH_BYTES = 200 * 1024 * 1024
+# Default skill-length budget. The IDE warns on a skill whose description is too
+# long; enforcing it here stops that warning recurring. Both are env-overridable.
+MAX_DESCRIPTION_CHARS = int(os.environ.get("SKILLZ_MAX_DESCRIPTION_CHARS", "1024"))
+MAX_SKILL_BYTES = int(os.environ.get("SKILLZ_MAX_SKILL_BYTES", str(64 * 1024)))
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 DEFAULT_AGENT_DIR = Path.home() / ".agents" / "skills"
 
@@ -212,6 +216,29 @@ def parse_frontmatter(text):
         data[key] = value
         i += 1
     return data
+
+
+def length_checks(name, fm, skill_md):
+    """Enforce the default length budget so the IDE's skill-length warning cannot
+    recur. A too-long description is an error (it is the field the IDE reads); a
+    too-long SKILL.md body is a warning, since the file format is otherwise free."""
+    errors, warnings = [], []
+    desc = (fm.get("description") or "").strip()
+    if len(desc) > MAX_DESCRIPTION_CHARS:
+        errors.append(
+            "%s: description is %d chars (max %d); shorten it"
+            % (name, len(desc), MAX_DESCRIPTION_CHARS)
+        )
+    try:
+        size = skill_md.stat().st_size
+    except OSError:
+        size = 0
+    if size > MAX_SKILL_BYTES:
+        warnings.append(
+            "%s: SKILL.md is %d bytes (soft max %d); consider a reference file"
+            % (name, size, MAX_SKILL_BYTES)
+        )
+    return errors, warnings
 
 
 def tree_files(root, extra_exclude=()):
@@ -724,6 +751,11 @@ def cmd_seal(args):
     fm = parse_frontmatter((dest / "SKILL.md").read_text(encoding="utf-8"))
     if fm.get("name") and fm["name"] != dest.name:
         die("SKILL.md name %r does not match directory %r" % (fm["name"], dest.name))
+    length_problems, length_warnings = length_checks(dest.name, fm, dest / "SKILL.md")
+    if length_problems:
+        die("refusing to seal: " + "; ".join(length_problems))
+    for msg in length_warnings:
+        eprint("warning %s" % msg)
     files = tree_files(dest)
     manifest.update(
         {
@@ -757,6 +789,9 @@ def verify_active():
             errors.append("%s: SKILL.md has no frontmatter name" % name)
         elif fm["name"] != name:
             errors.append("%s: SKILL.md name %r does not match directory" % (name, fm["name"]))
+        lc_errors, lc_warnings = length_checks(name, fm, path / "SKILL.md")
+        errors.extend(lc_errors)
+        warnings.extend(lc_warnings)
         manifest = read_json(path / "skill.json")
         if not manifest:
             errors.append("%s: missing skill.json (run skillz seal %s)" % (name, name))
