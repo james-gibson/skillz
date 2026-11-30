@@ -351,6 +351,9 @@ def load_sources():
 
 
 def save_sources(data):
+    if SOURCES.exists() and not data.get("sources"):
+        die("%s exists; refusing to overwrite it with an empty source set "
+            "(a check path must never write the canon)" % SOURCES)
     data["schema"] = SCHEMA
     write_json(SOURCES, data)
 
@@ -712,7 +715,7 @@ def cmd_sync(args):
             for sid in sids:
                 results[sid] = result_for(sid)
             print("updated %d skill(s) from %s -> %s" % (len(sids), repo, commit[:12]))
-    save_sources(data)
+        save_sources(data)
     if not results:
         state = "empty"
     elif all(r["state"] == "current" for r in results.values()):
