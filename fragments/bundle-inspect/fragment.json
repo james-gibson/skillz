@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "kind": "fragment",
+  "kind": "claim",
   "id": "bundle-inspect",
   "feature": "bundle-inspect.feature",
   "version": 1,

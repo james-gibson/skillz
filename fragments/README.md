@@ -5,10 +5,17 @@ private material, published here as an **isotope**: a Gherkin feature that state
 the contract, plus the token that addresses it. The feature is the isotope; the
 token is only its address.
 
-Fragments are claims, not deployments. Publishing a claim publishes what must be
-true; it does not ship the implementation, the data, or the private records that
-satisfy it. A fragment that needs a private path, a credential, or a
-private-only reference is not a fragment and stays private.
+A fragment is an addressable addition, and it comes in two kinds:
+
+- **`kind: claim`** — states what must be true. It ships the feature and the
+  address, not the implementation, the data, or the private records that satisfy
+  it.
+- **`kind: deployment`** — ships the code a claim describes, together with a
+  witness (a test) that proves the code can fail. The feature is still the
+  address; the test is still bound to the scenarios.
+
+Either kind that needs a private path, a credential, or a private-only reference
+is not a fragment and stays private.
 
 ## Layout
 
@@ -18,7 +25,8 @@ fragments/
 └── <id>/
     ├── <id>.feature     the behaviour; changing a step changes the token
     ├── fragment.json    the address, the canonical form, the provenance
-    └── README.md        what the claim covers, and what it does not
+    ├── README.md        what the claim covers, and what it does not
+    └── <files>          kind: deployment only — code plus its witness
 ```
 
 ## Derivation
@@ -45,8 +53,9 @@ fragment rather than an edit.
 
 - **Non-private only.** No local absolute path, username, credential, private
   repository name, or reference to a document that is not here.
-- **A claim, not an implementation.** The deployment stays where it runs. A
-  fragment must be checkable from its feature alone.
+- **A claim is checkable from its feature alone.** A deployment ships its
+  implementation and a witness that can fail; the feature still names the
+  scenarios the witness exercises.
 - **Data in steps, not tables.** A canonicaliser hashes step text and ignores
   table rows; a table would make the claim blind to the data it names.
 - **License follows the repository.** These fragments are AGPL-3.0, like the rest
@@ -56,6 +65,7 @@ fragment rather than an edit.
 
 ## Index
 
-| Fragment | Claim | Isotope |
-| --- | --- | --- |
-| `bundle-inspect` | a bundle of skills is inspected by named profiles, and its record is derived, never typed | `iso-bundle-inspect-v1:48d10094385353b4` |
+| Fragment | Kind | Claim | Isotope |
+| --- | --- | --- | --- |
+| `bundle-inspect` | claim | a bundle of skills is inspected by named profiles, and its record is derived, never typed | `iso-bundle-inspect-v1:48d10094385353b4` |
+| `bundle-inspect-deploy` | deployment | the checker refuses every mutation of a bundle record; nine scenarios, nine mutations | `iso-bundle-inspect-deploy-v1:80e56f225d8b3a1d` |
