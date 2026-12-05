@@ -140,6 +140,10 @@ not authored by the lab. It must make the source obvious for attribution and SEO
 - Never copy the source's protected bytes into the repo (no transcripts, captions,
   audio, video, stills, or paywalled text). Keep transcript artifacts off-repo and
   cite by offset/id.
+- `bin/skillz verify` enforces the contract for a skill tagged `derived` (or one
+  carrying `attribution`): structured attribution, a matching `external.lock.json`
+  entry, the visible Source line, `## Attribution & Source`, and no local absolute
+  paths. A derived skill is public text with a cited source, not a copy.
 
 ## Trios
 

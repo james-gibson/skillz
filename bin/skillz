@@ -48,6 +48,7 @@ MAX_FETCH_BYTES = 200 * 1024 * 1024
 MAX_DESCRIPTION_CHARS = int(os.environ.get("SKILLZ_MAX_DESCRIPTION_CHARS", "1024"))
 MAX_SKILL_BYTES = int(os.environ.get("SKILLZ_MAX_SKILL_BYTES", str(64 * 1024)))
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+LOCAL_PATH = re.compile(r"(?<![\w.-])(?:~|/home/[^/\s]+|/Users/[^/\s]+|file://)/")
 DEFAULT_AGENT_DIR = Path.home() / ".agents" / "skills"
 
 
@@ -783,8 +784,80 @@ def cmd_seal(args):
 # -------------------------------------------------------------------- verify
 
 
+def derived_errors(name, manifest, path, lock_entries):
+    """The public-attribution contract for a derived skill.
+
+    A derived skill is not authored by the lab. It must keep a visible source
+    line, structured attribution, a matching external citation, and no local
+    absolute paths in the text it publishes.
+    """
+    errors = []
+    tags = manifest.get("tags") or []
+    attribution = manifest.get("attribution")
+    source_type = (manifest.get("source") or {}).get("type")
+    if "derived" not in tags and not attribution and source_type != "url":
+        return errors
+    if not isinstance(attribution, dict):
+        return ["%s: derived skill has no attribution object" % name]
+
+    for key in ("author", "author_url", "source_title", "source_url",
+                "published", "license", "disclaimer"):
+        if not str(attribution.get(key) or "").strip():
+            errors.append("%s: attribution.%s is empty" % (name, key))
+
+    source = manifest.get("source") or {}
+    if source.get("type") not in ("url", "git"):
+        errors.append("%s: source.type is %r, not url/git for a derived skill"
+                      % (name, source.get("type")))
+    if source.get("location") != attribution.get("source_url"):
+        errors.append("%s: source.location does not match attribution.source_url" % name)
+    if source.get("license") != attribution.get("license"):
+        errors.append("%s: source.license does not match attribution.license" % name)
+
+    ext = manifest.get("external") or []
+    if not ext:
+        errors.append("%s: derived skill names no external source" % name)
+    matched = False
+    for ext_id in ext:
+        entry = lock_entries.get(ext_id)
+        if not entry:
+            errors.append("%s: external id %r is not in external.lock.json"
+                          % (name, ext_id))
+            continue
+        if entry.get("location") == attribution.get("source_url"):
+            matched = True
+        if name not in (entry.get("used_by") or []):
+            errors.append("%s: external %r does not list %r in used_by"
+                          % (name, ext_id, name))
+    if ext and not matched:
+        errors.append("%s: no external entry names attribution.source_url" % name)
+
+    text = (path / "SKILL.md").read_text(encoding="utf-8")
+    lowered = text.lower()
+    for needle, label in (("source (derived work)", "Source (derived work) line"),
+                          ("attribution & source", "Attribution & Source section"),
+                          ("not affiliated", "non-affiliation statement")):
+        if needle not in lowered:
+            errors.append("%s: derived SKILL.md has no %s" % (name, label))
+    if not (path / "references" / "attribution.md").is_file():
+        errors.append("%s: derived skill has no references/attribution.md" % name)
+
+    for item in sorted(path.rglob("*")):
+        if not item.is_file() or item.suffix not in (".md", ".json"):
+            continue
+        if item.name == "skill.json":
+            continue
+        body = item.read_text(encoding="utf-8", errors="replace")
+        match = LOCAL_PATH.search(body)
+        if match:
+            errors.append("%s: local path in shipped text %s: %r"
+                          % (name, item.relative_to(path), match.group(0)))
+    return errors
+
+
 def verify_active():
     errors, warnings = [], []
+    lock_entries = load_lock()["entries"]
     for path in active_skills():
         name = path.name
         fm = parse_frontmatter((path / "SKILL.md").read_text(encoding="utf-8"))
@@ -808,8 +881,9 @@ def verify_active():
                 if changed:
                     errors.append("%s: file set differs from manifest: %s" % (name, ", ".join(changed[:5])))
             for ext_id in manifest.get("external") or []:
-                if ext_id not in load_lock()["entries"]:
+                if ext_id not in lock_entries:
                     errors.append("%s: external id %r is not in external.lock.json" % (name, ext_id))
+            errors.extend(derived_errors(name, manifest, path, lock_entries))
         for raw in relative_link_errors(path):
             warnings.append("%s: SKILL.md links to missing %s" % (name, raw))
     return errors, warnings
