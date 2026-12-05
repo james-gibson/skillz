@@ -39,7 +39,8 @@ The first-skill walkthrough, the optional MCP server, and uninstall are in
 | **Cache** | `cache/` | **ignored** | disposable | Downloads, fetched externals, indexes, previews, adoption backups. Deleting it loses nothing that cannot be rebuilt. |
 
 `state/` is a fifth, runtime-only area: pids, ports, generated configs and logs. It is ignored by git
-and is **never** a source of truth.
+and is **never** a source of truth. It is also not a key store: workflow keys belong in the OS
+credential store (`bin/skillz secret`).
 
 The full rationale, including the canon/apocrypha/ephemera/sources framing, is in
 [`docs/LORE.md`](docs/LORE.md). The hard rules are in [`CONVENTIONS.md`](CONVENTIONS.md). The agent
@@ -164,10 +165,17 @@ The long-form pages are a le.gume seed:
 - **Fail closed.** A missing border key disables the border; a missing token disables ingress
   admission; a missing agreement refuses the name.
 - **Read-only wire.** There is no MCP method that writes, deletes or archives.
-- **Secrets stay in `state/`.** `state/` is gitignored; generated configs carry the secrets, not the
-  templates.
+- **Secrets are not canon.** No workflow key lives in a tracked file, a manifest, a lock ledger or a
+  log. `bin/skillz secret` uses the OS credential store (macOS Keychain, Linux Secret Service,
+  Windows Credential Manager) and refuses a plaintext fallback unless it is explicit. See
+  [docs/SECRETS.md](docs/SECRETS.md).
+- **Generated credentials are runtime only.** The optional lab integration writes its ingress token
+  and border key under `state/ops/` (gitignored, mode `600`, rotate by deleting and restarting).
+  They are not reusable workflow keys.
 - **Cache is not canon.** `cache/` can be deleted at any time without losing an active or archived
   skill.
+
+Security reports go through [SECURITY.md](SECURITY.md), not a public issue.
 
 ## What it is not
 
@@ -181,15 +189,18 @@ listed on the [seed page](https://james-gibson.github.io/le.gume/seeds/skillz/).
 skillz/
 ├── bin/skillz                the CLI
 ├── server/skillz_mcp.py      read-only MCP server (stdlib only)
+├── server/secrets_store.py   OS credential store for workflow keys
 ├── skills/                   active canon, including one example
 ├── archive/                  retired skills, append-only
 ├── external/                 owned external payloads
 ├── external.lock.json        citation ledger
 ├── sources.lock.json         hired-repository pins
 ├── cache/                    disposable (gitignored)
-├── state/                    runtime, logs and secrets (gitignored)
+├── state/                    runtime, generated service credentials (gitignored)
 ├── ops/                      optional lab integration
 ├── docs/LORE.md              canon / apocrypha / ephemera / sources
+├── docs/SECRETS.md           the secret-handling contract and its limits
+├── SECURITY.md               vulnerability reporting and secret-handling summary
 ├── CONVENTIONS.md            naming, manifests, hashing, archive rules
 ├── AGENTS.md                 the agent contract
 ├── INSTALL.md                install and first-skill walkthrough

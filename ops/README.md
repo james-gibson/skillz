@@ -44,12 +44,19 @@ vendored copy, reseals it, and restores the capability.
 
 ## Secrets
 
-`state/ops/secrets.env` is generated on first render with mode `600` and holds
-the ingress bearer token and border key. `state/ops/border.key` is the server's
-copy of the border key. Delete `secrets.env` (and restart) to rotate both; the
-MCP server and ingress are rendered from the same values, so they stay in step.
+Two different things, on purpose:
 
-The tracked templates contain **no secrets**. `state/` is gitignored.
+- **Workflow keys** — a provider token a skill uses at run time — belong in the
+  OS credential store: `bin/skillz secret set NAME`. They never live under
+  `state/`.
+- **Generated service credentials** — `state/ops/secrets.env`, `border.key` and
+  `wan-ingress.json` — are created per install, mode `600`, gitignored, and
+  consumed by the local processes. Delete `secrets.env` (and restart) to rotate
+  the ingress pair; the MCP server and ingress are rendered from the same
+  values, so they stay in step. They are not reusable workflow keys.
+
+The tracked templates contain **no secrets**. See
+[`docs/SECRETS.md`](../docs/SECRETS.md) for the full contract.
 
 ## Ports
 

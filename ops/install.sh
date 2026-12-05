@@ -11,8 +11,11 @@
 #   ops/install.sh ingress           # start only the ingress
 #   ops/install.sh render            # write state/ops/* without starting
 #
-# Everything generated lives under state/ops/ (gitignored). Secrets are created
-# once with mode 600 and reused; delete state/ops/secrets.env to rotate them.
+# Everything generated lives under state/ops/ (gitignored). Service credentials
+# (the ingress token and border key) are created once with mode 600 and reused;
+# delete state/ops/secrets.env to rotate them. They are not workflow keys: a key
+# a skill needs at run time belongs in the OS credential store, via
+# `bin/skillz secret`.
 #
 # SECURITY: the MCP server, alarm and adhd bind loopback. The only public
 # listener is the ingress, which requires a bearer token and forwards through a

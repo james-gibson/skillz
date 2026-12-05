@@ -22,10 +22,12 @@ not import it; do not make the core depend on it.
 | Recording an external file | `external.lock.json` via `bin/skillz external add` | a prose-only URL |
 | Fetching a URL for a skill | `cache/external/` | `skills/` |
 | Runtime config, pids, logs | `state/` | tracked files |
+| A workflow key | the OS credential store via `bin/skillz secret set NAME` | tracked files, `state/`, skill manifests, logs |
 
 **`cache/` is disposable.** If losing a file would lose knowledge, it does not
 belong in `cache/`. **`state/` is runtime.** If a value is needed after a reboot,
-it belongs in a tracked config template, not in `state/`.
+it belongs in a tracked config template, not in `state/`. A workflow key is not
+runtime config: it belongs in the OS credential store, never in either place.
 
 ## After editing an active skill
 
@@ -78,16 +80,37 @@ and `sync --check` resolves the repository/ref once for the group. The router
 - Prefer `--retention referenced` for URLs and large files; the cache can
   rebuild them. Use `--retention owned` only for bytes that must survive without
   the network.
-- Never commit secrets, tokens, or private keys into `skills/`, `external/`, or
-  `external.lock.json`. Put them in `state/` or the user's keychain.
+- Never commit secrets, tokens, or private keys into `skills/`, `external/`,
+  `external.lock.json`, `ops/`, docs or tests. Use `bin/skillz secret set NAME`:
+  the OS credential store is the default. `state/` is not a workflow-key store.
 - `skillz external verify` must pass before an archive operation.
+
+## Secrets
+
+- A workflow key goes to the operating system's credential store:
+  `bin/skillz secret set NAME` (macOS Keychain, Linux Secret Service, Windows
+  Credential Manager). Read it with `bin/skillz secret get NAME`; list names with
+  `bin/skillz secret list`.
+- `bin/skillz secret` reads stdin or a no-echo prompt. There is no `--value`:
+  a value in argv is visible in `ps` and lands in shell history.
+- `auto` refuses when no OS store exists. `--backend file` is an explicit `0600`
+  fallback for a headless host, not a default and not a portable choice.
+- A skill, manifest or doc names a reference (`env://KEY`, `keychain://NAME`),
+  never a value.
+- The generated service credentials in `state/ops/` are ingress material, not
+  workflow keys. See [`docs/SECRETS.md`](docs/SECRETS.md) for what is and is not
+  protected.
+- The published repository has GitHub secret scanning and push protection as a
+  backstop. A clean `bin/skillz verify` is not a secret scan.
 
 ## Serving and exposing
 
 - `bin/skillz serve` binds loopback. Do not pass `--allow-non-loopback` unless a
   real auth gateway is in front of it and the user asked for that exposure.
 - The WAN ingress is the public boundary. Its agreement, token and border key
-  live under `state/ops/`; the tracked templates contain placeholders only.
+  are generated under `state/ops/` (mode `600`); the tracked templates contain
+  placeholders only. They are service credentials for this install, not
+  reusable workflow keys.
 - After changing `ops/`, run `ops/install.sh doctor`. A signed border probe must
   succeed and an unsigned probe must be refused.
 

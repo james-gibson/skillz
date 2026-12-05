@@ -8,6 +8,7 @@ Four tiers:
   cache/     disposable, ignored
 
 The wire is read-only (server/skillz_mcp.py). This CLI owns mutation.
+Workflow keys live in the OS credential store, through `skillz secret`.
 """
 
 import argparse
@@ -1773,6 +1774,113 @@ def cmd_ingress_probe(args):
     sys.exit(0 if (signed_ok and rejected) else 1)
 
 
+# -------------------------------------------------------------------- secrets
+
+
+def _secrets_store():
+    server = str(ROOT / "server")
+    if server not in sys.path:
+        sys.path.insert(0, server)
+    try:
+        import secrets_store
+    except ImportError as exc:
+        eprint("skillz: cannot load server/secrets_store.py: %s" % exc)
+        raise SystemExit(2)
+    return secrets_store
+
+
+def read_secret_input(store):
+    if sys.stdin.isatty():
+        import getpass
+        first = getpass.getpass("secret: ")
+        second = getpass.getpass("repeat: ")
+        if first != second:
+            raise store.SecretError("the two entries did not match")
+        if not first:
+            raise store.SecretError("refusing to store an empty secret")
+        return first.encode("utf-8")
+    data = sys.stdin.buffer.read()
+    if data.endswith(b"\n"):
+        data = data[:-1]
+    if data.endswith(b"\r"):
+        data = data[:-1]
+    if not data:
+        raise store.SecretError("refusing to store an empty secret; pipe one on stdin")
+    return data
+
+
+def cmd_secret(args):
+    store = _secrets_store()
+    try:
+        if args.action == "status":
+            data = store.status()
+            if args.json:
+                print(json.dumps(data, indent=2))
+            else:
+                print("service   %s" % data["service"])
+                print("backend   %s (%s)" %
+                      (data["backend"], "available" if data["available"] else "unavailable"))
+                if data["store"]:
+                    print("store     %s" % data["store"])
+                if data["error"]:
+                    print("note      %s" % data["error"])
+                print("fallback  %s" % data["file_fallback"])
+            return
+
+        if args.action == "list":
+            backend = store.resolve_backend(args.backend)
+            names = backend.names()
+            service_name = backend.service if backend.name == "keychain" else store.service()
+            if args.json:
+                print(json.dumps({"service": service_name, "backend": backend.name,
+                                  "keys": names}, indent=2))
+            else:
+                for name in names:
+                    print(name)
+            return
+
+        if not args.name:
+            raise store.SecretError("secret %s needs a NAME" % args.action)
+
+        if args.action == "set":
+            secret = read_secret_input(store)
+            backend = store.resolve_backend(args.backend)
+            backend.set(args.name, secret)
+            if backend.name == "keychain":
+                try:
+                    store.remember(args.name, backend.service)
+                except OSError as exc:
+                    eprint("skillz: stored %s, but could not update the name index: %s"
+                           % (args.name, exc))
+            print("stored %s in %s" % (args.name, backend.describe()))
+            return
+
+        backend = store.resolve_backend(args.backend)
+        if args.action == "get":
+            value = backend.get(args.name)
+            sys.stdout.buffer.write(value)
+            sys.stdout.buffer.flush()
+            return
+
+        if args.action == "rm":
+            if not backend.rm(args.name):
+                raise store.SecretError("no secret %r in %s" %
+                                        (args.name, backend.describe()))
+            if backend.name == "keychain":
+                try:
+                    store.forget(args.name, backend.service)
+                except OSError as exc:
+                    eprint("skillz: removed %s, but could not update the name index: %s"
+                           % (args.name, exc))
+            print("removed %s from %s" % (args.name, backend.describe()))
+            return
+
+        raise store.SecretError("unknown secret action %r" % args.action)
+    except store.SecretError as exc:
+        eprint("skillz: %s" % exc)
+        sys.exit(1)
+
+
 # ---------------------------------------------------------------------- main
 
 
@@ -1839,6 +1947,13 @@ def build_parser():
     p = sub.add_parser("status", help="counts, tier sizes and ops pids")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_status)
+
+    p = sub.add_parser("secret", help="store workflow keys in the OS credential store")
+    p.add_argument("action", choices=("status", "set", "get", "rm", "list"))
+    p.add_argument("name", nargs="?", help="key name (not a value)")
+    p.add_argument("--backend", choices=("auto", "keychain", "file"), default=None)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_secret)
 
     p = sub.add_parser("search", help="search active and archived skills")
     p.add_argument("query")

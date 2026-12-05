@@ -17,7 +17,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Byte-compile
-        run: python3 -m py_compile bin/skillz server/skillz_mcp.py
+        run: python3 -m py_compile bin/skillz server/skillz_mcp.py server/secrets_store.py
+      - name: Secret store
+        run: python3 -m unittest discover -s tests -p 'test_secrets.py' -v
       - name: Verify the canon
         run: ./bin/skillz verify
       - name: Source ledger

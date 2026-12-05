@@ -110,6 +110,25 @@ The server binds loopback and has no write methods. See the
 [read-only surface page](https://james-gibson.github.io/le.gume/docs/skillz-ingress/) for the
 boundary and the checks.
 
+## Secrets
+
+A key a skill needs at run time belongs in the operating system's credential
+store, not in the repository:
+
+```sh
+printf '%s' "$PROVIDER_API_KEY" | ./bin/skillz secret set PROVIDER_API_KEY
+./bin/skillz secret get PROVIDER_API_KEY      # exact bytes to stdout
+./bin/skillz secret list                      # names only
+./bin/skillz secret status
+```
+
+`auto` uses macOS Keychain, Linux Secret Service or Windows Credential Manager.
+If no store exists it refuses rather than writing a plaintext file; a headless
+host can opt into the `0600` fallback with `--backend file`. There is no
+`--value` option, so the key does not enter shell history or another process's
+argv. See [docs/SECRETS.md](docs/SECRETS.md) for the full contract and its
+limits.
+
 ## Optional: the lab integration
 
 `ops/` wires the surface to a smoke-alarm, a dedicated adhd instance and a `wan-ingress` front. It
