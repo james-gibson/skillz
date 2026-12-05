@@ -969,6 +969,7 @@ def trio_rows():
             "keeper": trio.get("keeper") or "—",
             "members": len(trio.get("members") or []),
             "gate": inspection.get("gate") or "—",
+            "nickname": trio.get("nickname") or "",
             "dir": path.parent.name,
         })
     return rows
@@ -1019,8 +1020,11 @@ def cmd_catalog(args):
         lines += ["", "## Trios (%d)" % len(trios), ""]
         lines += ["| Trio | Shape | Keeper | Members | Gate |", "| --- | --- | --- | ---: | --- |"]
         for row in trios:
-            lines.append("| `%s` | %s | `%s` | %d | `%s` |" %
-                         (row["id"], row["shape"], row["keeper"],
+            name = "`%s`" % row["id"]
+            if row.get("nickname"):
+                name += " (%s)" % row["nickname"]
+            lines.append("| %s | %s | `%s` | %d | `%s` |" %
+                         (name, row["shape"], row["keeper"],
                           row["members"], row["gate"]))
     lines += ["", "## Hired sources (%d entries)" % len(sources), ""]
     if sources:

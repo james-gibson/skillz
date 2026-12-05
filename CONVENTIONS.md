@@ -148,6 +148,8 @@ a bundle in `skills/<keeper>/trio.json`:
   catalog lists a trio; it does not validate one. Validation belongs to whichever
   gate owns the bundle, and a malformed manifest is skipped by the index rather
   than stopping it.
+- `nickname` is optional and cosmetic — a short name for prose (e.g. `ACE`). The
+  `id` is the address; a nickname never replaces it.
 
 ## Archive
 

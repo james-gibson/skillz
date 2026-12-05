@@ -43,7 +43,7 @@ class TrioRowsTest(unittest.TestCase):
         self.write("par", {
             "schema": 1, "kind": "trio", "id": "par-realtor-eto", "shape": "peer",
             "keeper": "par", "members": [{"skill": n} for n in ("par", "realtor", "eto")],
-            "inspection": {"gate": "trio-gate@1"},
+            "nickname": "PRE", "inspection": {"gate": "trio-gate@1"},
         })
         self.write("ex", {
             "schema": 1, "kind": "trio", "id": "archival", "shape": "peer",
@@ -54,6 +54,7 @@ class TrioRowsTest(unittest.TestCase):
         self.assertEqual([row["id"] for row in rows], ["archival", "par-realtor-eto"])
         self.assertEqual(rows[0]["members"], 3)
         self.assertEqual(rows[0]["gate"], "trio-gate@1")
+        self.assertEqual(rows[1]["nickname"], "PRE")
 
     def test_ignores_a_manifest_that_is_not_a_trio(self):
         self.write("doc", {"schema": 1, "kind": "expert", "id": "not-a-trio"})
