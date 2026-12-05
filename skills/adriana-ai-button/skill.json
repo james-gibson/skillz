@@ -1,0 +1,42 @@
+{
+  "adopted_at": "2026-12-05T05:54:42Z",
+  "attribution": {
+    "author": "Adriana Rangel - AI for Business",
+    "author_url": "https://www.youtube.com/@AIwithAdrianaRangel",
+    "disclaimer": "Independent derived summary; not affiliated with or endorsed by the source author.",
+    "license": "YouTube Standard Licence (all rights reserved; cited, not redistributed)",
+    "published": "2026-11-12",
+    "source_title": "Claude Code Built Me an AI Desk Pet (esp32 Project)",
+    "source_url": "https://www.youtube.com/watch?v=xwUUvw4NGtg",
+    "video_id": "xwUUvw4NGtg"
+  },
+  "description": "Use when building or judging a one-button Claude Code desk pet that runs a real small-business task on a local computer \u2014 ESP32 doorbell button, LCD status, a Claude Code \"recipe\" (skill), hooks, and a Gmail draft workflow \u2014 or when hardening that agent against prompt injection and over-permission. An external-expert route distilled from one video essay by Adriana Rangel (AI for Business) and credited to her, never restated as the lab's own. Adopts the common tools for what the video leaves open: agent-governance (the guest list, drafts-only, no send/web), mcp-surface-security (Gmail connector and folder exposure), diagnosing-bugs (solder-bridge / wrong-tab debug loop), mechanism-synthesis (button/LCD/buzzer/ESP32 envelope), research (re-verify cost and model claims), archivist (licence and quotation before publishing). Not for unattended autonomous agents or for giving an agent payment/send power.",
+  "external": [
+    "adriana-ai-desk-pet-essay"
+  ],
+  "files": {
+    "SKILL.md": "cd2ee00d9c93c6fa73fde8f7ff92b4a03bd7d01a2793ce589c8efc4d17e9b95f",
+    "references/attribution.md": "f41879acc201106b92e5349e388345261df6f24bcd3b63aa2d98ebe7bf4e5483",
+    "references/measurement.md": "5a173e8bd14b99c2e03013173896ba26a4ef5a6da4ef2d651d0593a095ff341a"
+  },
+  "name": "adriana-ai-button",
+  "schema": 1,
+  "sealed_at": "2026-12-05T06:13:59Z",
+  "source": {
+    "license": "YouTube Standard Licence (all rights reserved; cited, not redistributed)",
+    "location": "https://www.youtube.com/watch?v=xwUUvw4NGtg",
+    "ref": null,
+    "type": "url"
+  },
+  "tags": [
+    "expert",
+    "router",
+    "external-expert",
+    "video-essay",
+    "claude-code",
+    "agent-governance",
+    "derived"
+  ],
+  "tier": "active",
+  "tree_hash": "sha256:65c400c08f5fa2f3288a32534ca3b954b92f7cf033ef0022b983fca488aaa275"
+}

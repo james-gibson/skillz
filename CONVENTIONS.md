@@ -123,6 +123,24 @@ adapter**:
 GlassCN UI is the worked example. If the upstream documentation changes, re-read
 it and re-seal the adapter; there is no `sync --update` for an authored skill.
 
+## Derived / external-expert skills
+
+A skill distilled from an external work (video, article, repo, talk) is **derived**,
+not authored by the lab. It must make the source obvious for attribution and SEO:
+
+- `skill.json` `source` records the source `type`, `location` (URL/path), and `license`;
+  add an `attribution` object (`author`, `author_url`, `source_title`, `source_url`,
+  `published`, `video_id`/id as relevant, `license`, `disclaimer`).
+- Tag it `derived` and `external-expert` (plus the medium, e.g. `video-essay`).
+- Record the source in `external.lock.json` and reference it from `skill.json` `external`.
+- The `SKILL.md` opens with a visible `> **Source (derived work):** ...` line (author,
+  title, URL, date, id) and an `## Attribution & Source` section with licence/rights,
+  a "not affiliated / not endorsed" disclaimer, and a quote/claim ledger where
+  verbatim material is used.
+- Never copy the source's protected bytes into the repo (no transcripts, captions,
+  audio, video, stills, or paywalled text). Keep transcript artifacts off-repo and
+  cite by offset/id.
+
 ## Trios
 
 A **trio** is a relationship over skills, not a fourth tier. Three skills declare

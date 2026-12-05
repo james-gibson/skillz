@@ -1,0 +1,42 @@
+{
+  "adopted_at": "2026-12-05T06:09:09Z",
+  "attribution": {
+    "author": "Adriana Rangel - AI for Business",
+    "author_url": "https://www.youtube.com/@AIwithAdrianaRangel",
+    "disclaimer": "Independent derived summary; not affiliated with or endorsed by the source author.",
+    "license": "YouTube Standard Licence (all rights reserved; cited, not redistributed)",
+    "published": "2026-12-04",
+    "source_title": "I Built a Private AI Office in a Briefcase. (Raspberry Pi Cyberdeck)",
+    "source_url": "https://www.youtube.com/watch?v=QXpAEzlxGyY",
+    "video_id": "QXpAEzlxGyY"
+  },
+  "description": "Use when building or judging a private, offline AI \"office in a briefcase\" (Raspberry Pi cyberdeck) that keeps secrets on-device \u2014 local model on a Pi, battery/power-bank operation, no cloud, a field/office Wi-Fi switch, and small real-business tests (voice to-do list, formula math, contract overcharge) \u2014 or when deciding what such a box is and is not good for. An external-expert route distilled from one video essay by Adriana Rangel (AI for Business) and credited to her, never restated as the lab's own. Adopts common tools for what the video leaves open: mechanism-synthesis (power/thermal/radio envelope), ty (Wi-Fi modes, hotspot/office topology, lockout risk), mcp-surface-security (local web surface, no-cloud claim), agent-governance (what the local AI may read/do), research (re-verify model/speed/parts claims), archivist (licence and quotation before publishing). Not for pasting secrets into a cloud AI, and not for trusting a small local model blindly.",
+  "external": [
+    "adriana-private-ai-briefcase-essay"
+  ],
+  "files": {
+    "SKILL.md": "c157c6cb175dab1807fb02a55b6cfd4cf07b90696173cbf5635666d241c1c013",
+    "references/attribution.md": "2771afecd4312853e6246f7316e1e113741c1f019164933e96532040c8a4c8ad",
+    "references/measurement.md": "ad4b69112db22b799c2413090088ad1e024b041febb75c39818d4b2da0397e89"
+  },
+  "name": "adriana-private-ai-briefcase",
+  "schema": 1,
+  "sealed_at": "2026-12-05T06:13:59Z",
+  "source": {
+    "license": "YouTube Standard Licence (all rights reserved; cited, not redistributed)",
+    "location": "https://www.youtube.com/watch?v=QXpAEzlxGyY",
+    "ref": null,
+    "type": "url"
+  },
+  "tags": [
+    "expert",
+    "router",
+    "external-expert",
+    "video-essay",
+    "local-ai",
+    "privacy",
+    "derived"
+  ],
+  "tier": "active",
+  "tree_hash": "sha256:d242ed7305bdbe7172db7d91b845471c9d530478cdcceeacdf671191b461ad0e"
+}

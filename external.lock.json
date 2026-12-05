@@ -1,4 +1,50 @@
 {
-  "entries": {},
+  "entries": {
+    "adriana-private-note-taker-essay": {
+      "added_at": "2026-12-05T05:46:56Z",
+      "fetched_at": "2026-12-05T05:46:56Z",
+      "id": "adriana-private-note-taker-essay",
+      "kind": "url",
+      "license": "YouTube Standard Licence (all rights reserved; cited, not redistributed)",
+      "location": "https://www.youtube.com/watch?v=XCpkjhzfubI",
+      "retention": "referenced",
+      "sha256": "8127d9ef5c1434e456d5b982c882503d59eedb553b22e961741ebeb646df4c42",
+      "size": 1602630,
+      "storage": "cache/external/adriana-private-note-taker-essay/watch",
+      "used_by": [
+        "adriana"
+      ]
+    },
+    "adriana-ai-desk-pet-essay": {
+      "added_at": "2026-12-05T05:54:45Z",
+      "fetched_at": "2026-12-05T05:54:45Z",
+      "id": "adriana-ai-desk-pet-essay",
+      "kind": "url",
+      "license": "YouTube Standard Licence (all rights reserved; cited, not redistributed)",
+      "location": "https://www.youtube.com/watch?v=xwUUvw4NGtg",
+      "retention": "referenced",
+      "sha256": "6eb28a20075ae054ec07a9c1bc06b06add265eb88683fcf58ed294e40e1b40c0",
+      "size": 1573643,
+      "storage": "cache/external/adriana-ai-desk-pet-essay/watch",
+      "used_by": [
+        "adriana-ai-button"
+      ]
+    },
+    "adriana-private-ai-briefcase-essay": {
+      "added_at": "2026-12-05T06:09:12Z",
+      "fetched_at": "2026-12-05T06:09:13Z",
+      "id": "adriana-private-ai-briefcase-essay",
+      "kind": "url",
+      "license": "YouTube Standard Licence (all rights reserved; cited, not redistributed)",
+      "location": "https://www.youtube.com/watch?v=QXpAEzlxGyY",
+      "retention": "referenced",
+      "sha256": "ebead639f8dded733c63d4140c4d928b05225198522fd2d4066e13fd294809fc",
+      "size": 1616161,
+      "storage": "cache/external/adriana-private-ai-briefcase-essay/watch",
+      "used_by": [
+        "adriana-private-ai-briefcase"
+      ]
+    }
+  },
   "schema": 1
 }

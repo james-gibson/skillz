@@ -1,0 +1,42 @@
+{
+  "adopted_at": "2026-12-05T05:47:05Z",
+  "attribution": {
+    "author": "Adriana Rangel - AI for Business",
+    "author_url": "https://www.youtube.com/@AIwithAdrianaRangel",
+    "disclaimer": "Independent derived summary; not affiliated with or endorsed by the source author.",
+    "license": "YouTube Standard Licence (all rights reserved; cited, not redistributed)",
+    "published": "2026-11-27",
+    "source_title": "I Built a Private AI Note Taker on a Raspberry Pi (Plaud Alternative)",
+    "source_url": "https://www.youtube.com/watch?v=XCpkjhzfubI",
+    "video_id": "XCpkjhzfubI"
+  },
+  "description": "Use when building or judging a private, local-first AI meeting note taker on a Raspberry Pi \u2014 button recorder, LAN capture, local transcription, speaker-to-name matching, action items, and recall over past meetings \u2014 or when comparing that build with a cloud AI recorder such as Plaud, Otter or Pocket. An external-expert route distilled from one video essay by Adriana Rangel (AI for Business) and credited to her, never restated as the lab's own. Adopts the common tools for what the video leaves open: ty (LAN topology and binds), mcp-surface-security (the phone page as an exposure), agent-governance (what the note agent may decide), mechanism-synthesis (recorder and thermal envelope), diagnosing-bugs (the wrong-assignee class), research (re-verify the model claims), archivist (licence and quotation before publishing a build). Not for buying advice on proprietary recorders, and it claims no endorsement.",
+  "external": [
+    "adriana-private-note-taker-essay"
+  ],
+  "files": {
+    "SKILL.md": "c77784840efdda1382785c6275c8a115b0a90f29cc0ce64f181e920ade0645d0",
+    "references/attribution.md": "69f3c4c18cd5e4904c6a0c13096e4159b92a7722023dcf5901422fd6ee0141d0",
+    "references/measurement.md": "611fc400dd9e9d62ec272ee3a8d013942588e8a5f86e17656d4193a865772162"
+  },
+  "name": "adriana",
+  "schema": 1,
+  "sealed_at": "2026-12-05T06:13:59Z",
+  "source": {
+    "license": "YouTube Standard Licence (all rights reserved; cited, not redistributed)",
+    "location": "https://www.youtube.com/watch?v=XCpkjhzfubI",
+    "ref": null,
+    "type": "url"
+  },
+  "tags": [
+    "expert",
+    "router",
+    "external-expert",
+    "video-essay",
+    "local-ai",
+    "privacy",
+    "derived"
+  ],
+  "tier": "active",
+  "tree_hash": "sha256:fc997d58a5d5bd79fbc887f422b8979c7ce514b5fe360a0d8ef04e64c0978a0e"
+}
