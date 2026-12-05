@@ -36,7 +36,7 @@ different evidence:
 ## Address
 
 ```
-iso-bundle-inspect-v1:48d10094385353b4
+web+isotope:iso-bundle-inspect-v1:48d10094385353b4
 ```
 
 Derived with the canon at `github.com/james-gibson/isotope`

@@ -9,7 +9,7 @@ the behaviour, and the nine scenarios are exactly the nine mutations
 [`test_inspect.py`](test_inspect.py) applies.
 
 ```
-iso-bundle-inspect-deploy-v1:80e56f225d8b3a1d
+web+isotope:iso-bundle-inspect-deploy-v1:80e56f225d8b3a1d
 ```
 
 ## Layout it expects
@@ -62,8 +62,8 @@ proves the checks, not the weights.
 ## Address and provenance
 
 ```
-isotope     iso-bundle-inspect-deploy-v1:80e56f225d8b3a1d
-satisfies   iso-bundle-inspect-v1:48d10094385353b4
+isotope     web+isotope:iso-bundle-inspect-deploy-v1:80e56f225d8b3a1d
+satisfies   web+isotope:iso-bundle-inspect-v1:48d10094385353b4
 license     AGPL-3.0
 ```
 

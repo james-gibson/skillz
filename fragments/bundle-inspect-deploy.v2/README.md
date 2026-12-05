@@ -3,13 +3,13 @@
 **What it is.** The checker that satisfies [`bundle-inspect`](../bundle-inspect/README.md),
 now with one more constraint: **a rotation has a class**.
 
-This supersedes [`iso-bundle-inspect-deploy-v1:80e56f225d8b3a1d`](../bundle-inspect-deploy/README.md).
+This supersedes [`web+isotope:iso-bundle-inspect-deploy-v1:80e56f225d8b3a1d`](../bundle-inspect-deploy/README.md).
 The claim is unchanged; the deployment is stricter, and v1 remains a valid
 deployment of it.
 
 ```
-iso-bundle-inspect-deploy-v2:764171ac57469b71
-satisfies iso-bundle-inspect-v1:48d10094385353b4
+web+isotope:iso-bundle-inspect-deploy-v2:764171ac57469b71
+satisfies web+isotope:iso-bundle-inspect-v1:48d10094385353b4
 ```
 
 ## What v2 adds
@@ -71,9 +71,9 @@ not the canon.
 ## Address and provenance
 
 ```
-isotope     iso-bundle-inspect-deploy-v2:764171ac57469b71
-supersedes  iso-bundle-inspect-deploy-v1:80e56f225d8b3a1d
-satisfies   iso-bundle-inspect-v1:48d10094385353b4
+isotope     web+isotope:iso-bundle-inspect-deploy-v2:764171ac57469b71
+supersedes  web+isotope:iso-bundle-inspect-deploy-v1:80e56f225d8b3a1d
+satisfies   web+isotope:iso-bundle-inspect-v1:48d10094385353b4
 license     AGPL-3.0
 ```
 
