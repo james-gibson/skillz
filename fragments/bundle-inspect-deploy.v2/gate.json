@@ -1,0 +1,57 @@
+{
+  "canon": {
+    "atoms": "docs/ocd/isotopes/atoms.json",
+    "lattice": "docs/ocd/lattice.json"
+  },
+  "checks": [
+    {
+      "atom": "inspect-file",
+      "inspector": "bob",
+      "isotope": "iso-inspect-file-v1:3db75a06597c3512",
+      "pricing": "scope-compliance",
+      "problem": "read a named file and answer from its bytes",
+      "profile": "requirements"
+    },
+    {
+      "atom": "search-tree",
+      "inspector": "dd",
+      "isotope": "iso-search-tree-v1:a30b1b58ad3e1e6c",
+      "pricing": "scope-compliance",
+      "problem": "find text or paths under a root",
+      "profile": "placement"
+    },
+    {
+      "atom": "run-verify",
+      "inspector": "janitor",
+      "isotope": "iso-run-verify-v1:d75a681f31e049bb",
+      "pricing": "declared-behavior-compliance",
+      "problem": "run the check that decides pass or fail",
+      "profile": "arithmetic"
+    }
+  ],
+  "id": "trio-gate",
+  "kind": "gate",
+  "note": "The gate is three canonical atoms, not a script that happens to be here. A trio links to gate@1; it never copies the checks. Tokens are resolved from docs/ocd/isotopes/atoms.json at inspection time, so a hand-typed link fails closed.",
+  "record": {
+    "derived": [
+      "burden",
+      "position",
+      "magnitude",
+      "phase_deg",
+      "rung",
+      "boundary",
+      "effective_tier"
+    ],
+    "kinds": [
+      "inspection"
+    ],
+    "schema": 1,
+    "verdicts": [
+      "bob",
+      "dd",
+      "janitor"
+    ]
+  },
+  "schema": 1,
+  "version": 1
+}

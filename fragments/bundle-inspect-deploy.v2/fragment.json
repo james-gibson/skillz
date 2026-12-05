@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "deployment",
+  "id": "bundle-inspect-deploy",
+  "version": 2,
+  "feature": "bundle-inspect-deploy.feature",
+  "isotope": "iso-bundle-inspect-deploy-v2:764171ac57469b71",
+  "canonical": "FEATURE:name:refuse-every-mutation-of-bundle-record\nSCENARIO:name:correct-bundle-passes\nGIVEN:hash:98901684a7c33c88\nWHEN:hash:f918b8884433e5c6\nTHEN:hash:348fb8bce4009075\nAND:hash:93402b7b1608591b\nSCENARIO:name:member-with-no-requirement\nGIVEN:hash:9795ffad4f911700\nWHEN:hash:f918b8884433e5c6\nTHEN:hash:21199f93dc436476\nAND:hash:a5c88fde62dfba89\nSCENARIO:name:local-path-in-shipped-text\nGIVEN:hash:4ba7323c2ab522f4\nWHEN:hash:f918b8884433e5c6\nTHEN:hash:ce39aa7b0a2a557a\nAND:hash:d230f1282f5a0038\nSCENARIO:name:two-members-copy-one-paragraph\nGIVEN:hash:cf43aa567090f0c7\nWHEN:hash:f918b8884433e5c6\nTHEN:hash:ce39aa7b0a2a557a\nAND:hash:0572af320cb0250a\nSCENARIO:name:member-changed-after-sealing\nGIVEN:hash:b5c903f1539acc20\nWHEN:hash:f918b8884433e5c6\nTHEN:hash:ce39aa7b0a2a557a\nAND:hash:7f0acc56b8343172\nSCENARIO:name:link-that-no-longer-matches-canon\nGIVEN:hash:c22ef8ae561e9586\nWHEN:hash:f918b8884433e5c6\nTHEN:hash:8eb27f615312f2c6\nAND:hash:bd36f877d674059f\nSCENARIO:name:derivation-edited-by-hand\nGIVEN:hash:ae6761e48d5aa1ef\nWHEN:hash:f918b8884433e5c6\nTHEN:hash:f7f82178bce7d995\nAND:hash:01c8541371a364dc\nSCENARIO:name:verdict-edited-by-hand\nGIVEN:hash:5f0c51955d81d409\nWHEN:hash:f918b8884433e5c6\nTHEN:hash:f7f82178bce7d995\nAND:hash:8d912b6ad545a5d5\nSCENARIO:name:broken-bundle-is-never-written\nGIVEN:hash:a03fc0c4eb4de435\nWHEN:hash:59e90312d3693a3c\nTHEN:hash:7a03f0f59f71cc08\nSCENARIO:name:rotation-with-no-class\nGIVEN:hash:e0e3586ae55401e5\nWHEN:hash:f918b8884433e5c6\nTHEN:hash:21199f93dc436476\nAND:hash:3848002da329bdf6\nSCENARIO:name:zero-cost-rotation-priced-at-zero\nGIVEN:hash:5f52e933bffd9974\nWHEN:hash:f918b8884433e5c6\nTHEN:hash:21199f93dc436476\nAND:hash:b4723cc46604df93",
+  "supersedes": "iso-bundle-inspect-deploy-v1:80e56f225d8b3a1d",
+  "satisfies": "iso-bundle-inspect-v1:48d10094385353b4",
+  "license": "AGPL-3.0",
+  "public": true,
+  "files": [
+    "inspect.py",
+    "gate.json",
+    "test_inspect.py"
+  ],
+  "requires": {
+    "layout": "skills/trio-gate/{gate.json,scripts/inspect.py}",
+    "canon": "docs/ocd/isotopes/atoms.json",
+    "lattice": "docs/ocd/lattice.json",
+    "ledger": "external.lock.json"
+  },
+  "note": "v2 adds one constraint: a rotation has a class (priced, witness, unpriced). A zero-cost rotation is a witness, never a price of zero. The claim bundle-inspect is unchanged; the deployment is stricter, and v1 remains valid for it."
+}

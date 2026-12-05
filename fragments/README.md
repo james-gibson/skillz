@@ -69,3 +69,4 @@ fragment rather than an edit.
 | --- | --- | --- | --- |
 | `bundle-inspect` | claim | a bundle of skills is inspected by named profiles, and its record is derived, never typed | `iso-bundle-inspect-v1:48d10094385353b4` |
 | `bundle-inspect-deploy` | deployment | the checker refuses every mutation of a bundle record; nine scenarios, nine mutations | `iso-bundle-inspect-deploy-v1:80e56f225d8b3a1d` |
+| `bundle-inspect-deploy` (v2) | deployment | adds one constraint: a rotation has a class, and a zero-cost rotation is a witness | `iso-bundle-inspect-deploy-v2:764171ac57469b71` |
