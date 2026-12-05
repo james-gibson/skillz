@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "kind": "fragment",
+  "id": "bundle-inspect",
+  "feature": "bundle-inspect.feature",
+  "version": 1,
+  "isotope": "iso-bundle-inspect-v1:48d10094385353b4",
+  "canonical": "FEATURE:name:inspect-bundle-of-skills\nSCENARIO:name:bundle-names-one-requirement-per-member\nGIVEN:hash:63a4b474d9a01e2a\nWHEN:hash:aeaf7eda35d09f52\nTHEN:hash:070af40f38cfe38d\nSCENARIO:name:member-with-no-requirement\nGIVEN:hash:619edd0d2f6596a9\nAND:hash:a7fb9007e4ae6fd2\nWHEN:hash:7c97f7dc82f79292\nTHEN:hash:21199f93dc436476\nAND:hash:a1e479b49e7a0173\nSCENARIO:name:two-members-copy-one-paragraph\nGIVEN:hash:f997ec5a2d582c6b\nWHEN:hash:7c97f7dc82f79292\nTHEN:hash:ce39aa7b0a2a557a\nAND:hash:0572af320cb0250a\nSCENARIO:name:member-changed-after-it-was-sealed\nGIVEN:hash:37ca41e631616301\nWHEN:hash:7c97f7dc82f79292\nTHEN:hash:ce39aa7b0a2a557a\nAND:hash:7f0acc56b8343172\nSCENARIO:name:verdict-is-edited-by-hand\nGIVEN:hash:59a7c9655ffd308d\nWHEN:hash:0558e8bf603538d4\nTHEN:hash:dd698b5d0c655255\nAND:hash:8d912b6ad545a5d5\nSCENARIO:name:record-is-written-only-on-pass\nGIVEN:hash:39b7e3fd2d4e7c09\nWHEN:hash:59e90312d3693a3c\nTHEN:hash:b1c080b5daf742b9",
+  "license": "AGPL-3.0",
+  "public": true,
+  "derived_from": "the lab's private dev copy; the trio gate",
+  "note": "The claim only. The deployment (the checker, the bundle manifests and their records) stays private; this fragment is the public witness, not a vendored implementation."
+}
