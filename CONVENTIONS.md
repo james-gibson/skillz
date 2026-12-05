@@ -123,6 +123,32 @@ adapter**:
 GlassCN UI is the worked example. If the upstream documentation changes, re-read
 it and re-seal the adapter; there is no `sync --update` for an authored skill.
 
+## Trios
+
+A **trio** is a relationship over skills, not a fourth tier. Three skills declare
+a bundle in `skills/<keeper>/trio.json`:
+
+```json
+{
+  "schema": 1,
+  "kind": "trio",
+  "id": "archival",
+  "shape": "peer",
+  "keeper": "ex",
+  "members": [{"skill": "ceaser"}, {"skill": "art"}, {"skill": "ex"}],
+  "inspection": {"gate": "trio-gate@1"}
+}
+```
+
+- `shape` is `peer` (the keeper is a member) or `routed` (the keeper is the
+  router and not a member).
+- The keeper holds the manifest; there is no `trios/` directory, because a
+  second place a skill name lives is a second thing to drift.
+- `bin/skillz catalog` registers every `skills/*/trio.json` under **Trios**. The
+  catalog lists a trio; it does not validate one. Validation belongs to whichever
+  gate owns the bundle, and a malformed manifest is skipped by the index rather
+  than stopping it.
+
 ## Archive
 
 `archive/<name>/<YYYY-MM-DD>/` holds the retired copy. `ARCHIVE.json` records:

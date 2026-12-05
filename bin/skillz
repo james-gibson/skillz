@@ -947,6 +947,33 @@ def cmd_list(args):
 # -------------------------------------------------------------------- catalog
 
 
+def trio_rows():
+    """One row per trio manifest (skills/*/trio.json). Read-only, no validation.
+
+    A trio is a relationship over skills, so it has no directory of its own: the
+    keeper holds the manifest and this is the register. The gate validates it;
+    the catalog only lists it.
+    """
+    rows = []
+    for path in sorted(SKILLS.glob("*/trio.json")):
+        try:
+            trio = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue  # a malformed manifest is the gate's finding, not the catalog's
+        if not isinstance(trio, dict) or trio.get("kind") != "trio":
+            continue
+        inspection = trio.get("inspection") or {}
+        rows.append({
+            "id": trio.get("id") or path.parent.name,
+            "shape": trio.get("shape") or "—",
+            "keeper": trio.get("keeper") or "—",
+            "members": len(trio.get("members") or []),
+            "gate": inspection.get("gate") or "—",
+            "dir": path.parent.name,
+        })
+    return rows
+
+
 def cmd_catalog(args):
     active = []
     for path in active_skills():
@@ -987,6 +1014,14 @@ def cmd_catalog(args):
                          (row["name"], desc, row["files"], row["external"], row["sealed"]))
     else:
         lines.append("_No active skills yet. Adopt one with `bin/skillz adopt <path>`._")
+    trios = trio_rows()
+    if trios:
+        lines += ["", "## Trios (%d)" % len(trios), ""]
+        lines += ["| Trio | Shape | Keeper | Members | Gate |", "| --- | --- | --- | ---: | --- |"]
+        for row in trios:
+            lines.append("| `%s` | %s | `%s` | %d | `%s` |" %
+                         (row["id"], row["shape"], row["keeper"],
+                          row["members"], row["gate"]))
     lines += ["", "## Hired sources (%d entries)" % len(sources), ""]
     if sources:
         groups = {}
