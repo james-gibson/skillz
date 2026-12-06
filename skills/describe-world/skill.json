@@ -1,0 +1,25 @@
+{
+  "adopted_at": "2026-12-06T06:02:36Z",
+  "description": "Use when describing a pickled-onions world or part of it \u2014 read the feature files and narrate the current state by z-axis layer, with the 42i profile and any open conflicts surfaced. Not for adding facts or scanning for contradictions; use ingest-fact or integrity-scan.",
+  "external": [],
+  "files": {
+    "SKILL.md": "50c1726011d1e4ca45f359143846a82b1fd4c358cce40219300bc6326875a6ad"
+  },
+  "name": "describe-world",
+  "schema": 1,
+  "sealed_at": "2026-12-06T06:02:36Z",
+  "source": {
+    "license": "No licence declared in the source",
+    "location": "~/src/prototypes/pickled-onions/.opencode/skills/describe-world",
+    "ref": null,
+    "type": "path"
+  },
+  "tags": [
+    "pickled-onions",
+    "gherkin",
+    "worldbuilding",
+    "describe-world"
+  ],
+  "tier": "active",
+  "tree_hash": "sha256:a97cd333876bf5a18af848d55f15a9d024b75c6295fc85eb2a826f9801b3441c"
+}
