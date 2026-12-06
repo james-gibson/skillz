@@ -1,0 +1,25 @@
+{
+  "adopted_at": "2026-12-06T06:02:37Z",
+  "description": "Use when validating a pickled-onions world \u2014 scan facts for contradictions, tension between seeds, orphaned references and layer violations, then report by severity with arbiters for contested facts. Not for adding one fact or narrating the world; use ingest-fact or describe-world.",
+  "external": [],
+  "files": {
+    "SKILL.md": "4a19d8340c0ef9d9b566d0d92895898865438b7b5b6c028ecd19c28da67d552f"
+  },
+  "name": "integrity-scan",
+  "schema": 1,
+  "sealed_at": "2026-12-06T06:02:37Z",
+  "source": {
+    "license": "No licence declared in the source",
+    "location": "~/src/prototypes/pickled-onions/.opencode/skills/integrity-scan",
+    "ref": null,
+    "type": "path"
+  },
+  "tags": [
+    "pickled-onions",
+    "gherkin",
+    "worldbuilding",
+    "integrity-scan"
+  ],
+  "tier": "active",
+  "tree_hash": "sha256:497de9dec074146cca91bbf736131710bcc82fb3422f982d3ce7b5abd0b68cf5"
+}

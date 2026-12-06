@@ -1,0 +1,25 @@
+{
+  "adopted_at": "2026-12-06T06:02:37Z",
+  "description": "Use when adding a fact to a pickled-onions world \u2014 classify it by z-axis and seed, check it for conflicts, convert it to Gherkin, and file it. Not for narrating the world or auditing all facts; use describe-world or integrity-scan.",
+  "external": [],
+  "files": {
+    "SKILL.md": "1f706e6c81ed91f0ee7bf236a98eaee0c0e6b8635bee412bfbb15eb1430e67db"
+  },
+  "name": "ingest-fact",
+  "schema": 1,
+  "sealed_at": "2026-12-06T06:02:37Z",
+  "source": {
+    "license": "No licence declared in the source",
+    "location": "~/src/prototypes/pickled-onions/.opencode/skills/ingest-fact",
+    "ref": null,
+    "type": "path"
+  },
+  "tags": [
+    "pickled-onions",
+    "gherkin",
+    "worldbuilding",
+    "ingest-fact"
+  ],
+  "tier": "active",
+  "tree_hash": "sha256:2a2c18953426dc1ca5ad0b6cc599699c457774779dfa1b8541e21e76d11b2713"
+}

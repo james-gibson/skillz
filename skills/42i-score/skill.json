@@ -1,0 +1,26 @@
+{
+  "adopted_at": "2026-12-06T06:02:36Z",
+  "description": "Use when scoring a pickled-onions seed or comparing seeds \u2014 calculate the 42i magnitude, direction, chain and imaginary component, find fictional roots, and express the result as complex notation, a tuple or prose. Not for authoring Gherkin facts or validating a whole world; use ingest-fact or integrity-scan.",
+  "external": [],
+  "files": {
+    "README.md": "f84f9fd6e3210238b11b6afaa5df1ac94e37d03c51b0e36b6125fa8cfd8057b9",
+    "SKILL.md": "948187628c557d7ef47c31f9f38d0751f030879e3f968afb00b352de066c8e05"
+  },
+  "name": "42i-score",
+  "schema": 1,
+  "sealed_at": "2026-12-06T06:02:36Z",
+  "source": {
+    "license": "No licence declared in the source",
+    "location": "~/src/prototypes/pickled-onions/.opencode/skills/42i-score",
+    "ref": null,
+    "type": "path"
+  },
+  "tags": [
+    "pickled-onions",
+    "gherkin",
+    "worldbuilding",
+    "42i-score"
+  ],
+  "tier": "active",
+  "tree_hash": "sha256:4c4cf930c64affa0e29699dc4564d8d2db1f0787c86db66fa38e4b67c6972d6b"
+}

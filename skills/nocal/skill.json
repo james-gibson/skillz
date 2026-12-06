@@ -1,0 +1,26 @@
+{
+  "adopted_at": "2026-12-06T06:02:49Z",
+  "description": "Use when the user's second brain lives in nocal \u2014 searching or writing notes and calendar context through the nocal MCP server, filing notes into the right folder, patching Markdown without losing structure, cleaning up with the trash, and keeping the Working on card current. This is nocal's default agent skill: the instructions the server ships to every MCP client, kept here so an agent can load the rules before the connection is made. Not for other note apps, and not a substitute for the live MCP tools.",
+  "external": [],
+  "files": {
+    "SKILL.md": "290e0f861c935bc3832b0f279b580da5695571a62b827a1bb9401f5536508527"
+  },
+  "name": "nocal",
+  "schema": 1,
+  "sealed_at": "2026-12-06T06:02:49Z",
+  "source": {
+    "license": null,
+    "location": null,
+    "ref": null,
+    "type": "authored"
+  },
+  "tags": [
+    "mcp",
+    "notes",
+    "calendar",
+    "knowledge-base",
+    "nocal"
+  ],
+  "tier": "active",
+  "tree_hash": "sha256:e23e3f078ec606467c4171abeee70c6094995f1152ed968e8d61f7210575a1af"
+}
